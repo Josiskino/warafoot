@@ -65,6 +65,7 @@
                                 @if ($loop->first)
                                     <p>{{ $actuality->teaser(210) }}</p>
                                 @endif
+                                @include('includes.share-button', ['compact' => true])
                             </div>
                         </article>
                     @endforeach

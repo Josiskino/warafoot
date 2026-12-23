@@ -14,6 +14,7 @@
                             <time datetime="{{ $actuality->created_at->toDateString() }}">{{ $actuality->created_at->locale('fr')->isoFormat('D MMMM YYYY') }}</time>
                             <h2><a href="{{ route('news.show', $actuality->id) }}">{{ $actuality->title }}</a></h2>
                             <p>{{ $actuality->teaser(150) }}</p>
+                            @include('includes.share-button', ['compact' => true])
                         </div>
                     </article>
                 @empty

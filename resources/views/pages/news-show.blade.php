@@ -12,6 +12,7 @@
             <p><a class="link" href="{{ route('news') }}">Toutes les actualités</a></p>
             <h1>{{ $actuality->title }}</h1>
             <p class="story-by">Par Eric ADONTUI, le <time datetime="{{ $actuality->created_at->toDateString() }}">{{ $actuality->created_at->locale('fr')->isoFormat('D MMMM YYYY') }}</time></p>
+            @include('includes.share-button')
         </header>
         <div class="wrap story-body">
             <img src="{{ \App\Photo::url($actuality->image, 900) }}" alt="">
