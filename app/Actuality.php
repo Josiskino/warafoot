@@ -4,6 +4,7 @@ namespace App;
 
 use App\User;
 use App\Actcomment;
+use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
 
 class Actuality extends Model
@@ -20,4 +21,12 @@ class Actuality extends Model
         return $this->morphMany(Actcomment::class, 'actcommentable')->latest();
     }
 
+
+    /** Opening words of the article, without its formatting. */
+    public function teaser($length)
+    {
+        $text = html_entity_decode(strip_tags(str_replace('<', ' <', $this->content)), ENT_QUOTES, 'UTF-8');
+
+        return Str::limit(trim(preg_replace('/[\s\x{00A0}]+/u', ' ', $text)), $length);
+    }
 }

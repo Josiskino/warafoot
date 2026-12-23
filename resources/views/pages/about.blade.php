@@ -1,98 +1,46 @@
 @extends('layouts.master')
+@section('title', 'À propos du centre')
 
 @section('content')
-    <!-- BANNER -->
-	<div class="section subbanner">
-		<div class="container">
-			<div class="row">
-				<div class="col-sm-12 col-md-12">
-					<div class="caption">A PROPOS DU CENTRE</div>
-				</div>
-			</div>
-		</div>
-    </div>
-    
-    <!-- ABOUT SECTION -->
-	<div class="section singlepage">
-		<div class="container">
-			
-			<div class="row">
-				<div class="col-sm-12 col-md-12">
-					<div class="page-title">
-						<h2 class="lead">A PROPOS DU CENTRE</h2>
-						<div class="border-style"></div>
-					</div>
-				</div>
-			</div>
-			
-			<div class="row">
-				
-				<div class="col-sm-12 col-md-6">
-					
-					<div class="welcome">
-						<div class="title-block">BIENVENUE AU JWSC</div>
-						<p>{{ $about_text->texte }}</p>
-					</div>
-					
-				</div>
-				
-				<div class="col-sm-12 col-md-6">
-					
-					<div id="about-caro" class="owl-carousel owl-theme">
-						@foreach ($images as $image)
-							<div class="item">
-								<img src="{{ asset('storage/app/public/'.$image->name) }}" alt="" class="img-responsive" />
-							</div>
-						@endforeach
-					</div>	
-				</div>
-			</div>
-		</div>
-    </div>
+    @include('includes.page-head', ['title' => 'À propos du centre'])
 
-    <!-- CLUB HISTORY SECTION -->
-	<div class="section history">
-		<div class="container">
-			<div class="row">
-				<div class="col-sm-12 col-md-12">
-					<div class="page-title">
-						<h2 class="lead">HISTORIQUE DU CENTRE</h2>
-						<div class="border-style"></div>
-						<div class="page-description">
-							<p>{{ $historical_text->texte }}</p>
-						</div>
-					</div>
-				</div>
-			</div>
-			
-			<div class="row">
-			
-				<div class="col-sm-12 col-md-12">
-					<div class="nav-history">
-						
-					</div>
-					
-					<div id="history-caro" class="history-caro owl-carousel owl-theme">
-				
-						@foreach ($historicals as $historical)
-							<div class="item history-item">
-								<div class="gambar">
-									<img src="{{ asset('storage/app/public/'.$historical->image) }}" alt="" class="img-responsive">
-								</div>
-								<div class="item-body">
-									<div class="title" data-year="{{ \Illuminate\Support\Str::substr($historical->date_historique, 6) }}">
-										{{ $historical->title }}
-									</div>
-									<p>{{ $historical->description }}</p>
-								</div>
-							</div>
-						@endforeach						
-					</div>	
-				</div>
-			</div>
-		</div>
-    </div>
-    
-    <!-- PARTNERS SECTION -->
+    <section class="block">
+        <div class="wrap duo">
+            <div class="prose">
+                <h2>Bienvenue au JWSC</h2>
+                <p class="lead">{{ $about_text->texte }}</p>
+                <p><a class="btn" href="{{ route('objectives') }}">Nos valeurs et objectifs</a> <a class="link" href="{{ route('staff') }}">Rencontrer le staff</a></p>
+            </div>
+            <div class="stack">
+                @foreach ($images as $image)
+                    <img src="{{ \App\Photo::url($image->name, 900) }}" alt="Vie du centre, photo {{ $loop->iteration }}" loading="lazy">
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    @if ($historicals->isNotEmpty())
+        <section class="block block-sky">
+            <div class="wrap">
+                <h2>Historique du centre</h2>
+                @unless (\Illuminate\Support\Str::contains($historical_text->texte ?? '', 'Ici sera renseigné'))
+                    <p class="lead">{{ $historical_text->texte ?? '' }}</p>
+                @endunless
+                <div class="history">
+                    @foreach ($historicals as $historical)
+                        <article>
+                            <img src="{{ \App\Photo::url($historical->image, 900) }}" alt="{{ $historical->title }}" loading="lazy">
+                            <div>
+                                <p class="history-year">{{ substr($historical->date_historique, 6) }}</p>
+                                <h3>{{ $historical->title }}</h3>
+                                <p>{{ $historical->description }}</p>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     @include('includes.partners')
 @endsection

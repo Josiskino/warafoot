@@ -63,7 +63,7 @@ class PageController extends Controller
 
     public function news()
     {
-        $actualities = Actuality::latest()->paginate(10);
+        $actualities = Actuality::latest()->paginate(9);
         $productTypeShirts = ProductType::where('name', 'T-shirts')->first();
         $products = Product::where('product_type_id', $productTypeShirts->id)->orderByDesc('id')->limit('5')->get();
         $page = 'actuality';

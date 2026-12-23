@@ -41,6 +41,8 @@ Route::get('/staff', 'PageController@staff')->name('staff');
 
 Route::get('/administration', 'PageController@administration')->name('administration');
 
+Route::get('/photo/{width}/{path}', 'PhotoController@show')->where(['width' => '[0-9]+', 'path' => '.*'])->name('photo');
+
 /* Admin Pages */
 
 Route::prefix('admin')->group( function() {

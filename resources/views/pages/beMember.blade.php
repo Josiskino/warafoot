@@ -1,40 +1,22 @@
 @extends('layouts.master')
+@section('title', 'Devenir membre')
 
 @section('content')
-    <div class="section subbanner">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-12 col-md-12">
-                    <div class="caption">DEVENIR MEMBRE</div>
-                </div>
+    @include('includes.page-head', ['title' => 'Devenir membre'])
+
+    <section class="block">
+        <div class="wrap duo duo-top">
+            <h2>Les conditions du centre</h2>
+            <div class="prose">
+                <p class="lead">Tout joueur admis au centre de formation doit :</p>
+                <ul>
+                    <li>Être sportif.</li>
+                    <li>Être inscrit par un parent ou un tuteur.</li>
+                    <li>Avoir l’esprit sportif et réussir à l’école.</li>
+                </ul>
+                <p>En cas d’échec à l’école, le joueur est mis à l’écart des autres joueurs.</p>
+                <p><a class="btn" href="tel:+22890145565">Appeler le centre</a> <a class="link" href="https://wa.me/22890145565?text={{ rawurlencode("Bonjour, j'aimerais inscrire un enfant au centre.") }}">Écrire sur WhatsApp</a></p>
             </div>
         </div>
-    </div>
-
-    <div class="section singlepage">
-        <div class="container">
-            <div class="row" style="margin: 0;">
-                <div class="col-sm-12 col-md-12">
-					<div class="page-title" style="margin-bottom: 1.5rem;">
-						<h2 class="lead">DEVENIR UN MEMBRE</h2>
-						<div class="border-style"></div>
-					</div>
-				</div>
-            </div>
-
-            <div class="row">
-                <div class="col-sm-12">
-                    <p class="text-center">Tout joueur admis dans le centre doit remplir les conditions du centre de formation qui se résument ainsi :</p>
-                </div>
-                <div class="col-sm-12">
-                    <ul class="list-unstyled">
-                        <li style="padding: 15px"><b><span class="fa fa-circle"></span> être sportif.</b></li>
-                        <li style="padding: 15px"><b><span class="fa fa-circle"></span> être inscrit par le parent tuteur.</b></li>
-                        <li style="padding: 15px"><b><span class="fa fa-circle"></span> avoir l’esprit sportif et réussir à l’école.</b></li>
-                    </ul>
-                    <p style="margin-top: 2.5rem;"><b>En cas d’échec d’un joueur du centre à l’école, ce dernier sera mis à l’écart des autres joueurs</b></p>
-                </div>
-            </div>
-        </div>
-    </div>
+    </section>
 @endsection
