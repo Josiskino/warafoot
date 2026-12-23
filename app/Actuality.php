@@ -25,7 +25,7 @@ class Actuality extends Model
     /** Opening words of the article, without its formatting. */
     public function teaser($length)
     {
-        $text = html_entity_decode(strip_tags(str_replace('<', ' <', $this->content)), ENT_QUOTES, 'UTF-8');
+        $text = html_entity_decode(strip_tags(preg_replace('~<(/?)(p|br|div|li|h\d)\b~i', ' <$1$2', $this->content)), ENT_QUOTES, 'UTF-8');
 
         return Str::limit(trim(preg_replace('/[\s\x{00A0}]+/u', ' ', $text)), $length);
     }

@@ -1,7 +1,5 @@
 @extends('layouts.master')
 @section('title', $actuality->title)
-@section('description', $actuality->teaser(150))
-@section('image', asset('storage/app/public/'.$actuality->image))
 
 @php
     $comments = $actuality->actcomments->load('actcomments.user', 'user');

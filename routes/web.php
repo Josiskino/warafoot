@@ -43,6 +43,8 @@ Route::get('/administration', 'PageController@administration')->name('administra
 
 Route::get('/photo/{width}/{path}', 'PhotoController@show')->where(['width' => '[0-9]+', 'path' => '.*'])->name('photo');
 
+Route::get('/partage/{path}.jpg', 'PhotoController@share')->where('path', '.*')->name('photo.share');
+
 /* Admin Pages */
 
 Route::prefix('admin')->group( function() {

@@ -87,4 +87,45 @@ class Photo
 
         return isset($turns[$orientation]) ? imagerotate($image, $turns[$orientation], 0) : $image;
     }
+
+    /** Picture shown when a link is shared: 1200 x 630 JPEG, light enough for WhatsApp. */
+    public static function sharePath($path)
+    {
+        return storage_path('app/public/'.self::FOLDER.'/partage/'.$path.'.jpg');
+    }
+
+    public static function buildShare($path)
+    {
+        $source = storage_path('app/public/'.$path);
+        $size = @getimagesize($source);
+
+        if (! $size || $size[0] * $size[1] > 40000000) {
+            return false;
+        }
+
+        @ini_set('memory_limit', '512M');
+        $image = @imagecreatefromstring(file_get_contents($source));
+
+        if (! $image) {
+            return false;
+        }
+
+        $image = self::upright($image, $source, $size[2]);
+        $width = imagesx($image);
+        $height = imagesy($image);
+        $canvas = imagecreatetruecolor(1200, 630);
+        imagefill($canvas, 0, 0, imagecolorallocate($canvas, 16, 32, 75));
+
+        // Landscape pictures fill the frame, the others stay whole on the club navy.
+        $scale = $width / $height >= 1.3 ? max(1200 / $width, 630 / $height) : min(1200 / $width, 630 / $height);
+        $newWidth = (int) round($width * $scale);
+        $newHeight = (int) round($height * $scale);
+        imagecopyresampled($canvas, $image, intdiv(1200 - $newWidth, 2), intdiv(630 - $newHeight, 3), 0, 0, $newWidth, $newHeight, $width, $height);
+
+        $target = self::sharePath($path);
+        @mkdir(dirname($target), 0755, true);
+        $draft = $target.'.'.uniqid();
+
+        return @imagejpeg($canvas, $draft, 82) && @rename($draft, $target);
+    }
 }
